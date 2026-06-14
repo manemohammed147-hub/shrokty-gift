@@ -1,0 +1,451 @@
+/* ============================================= */
+/* style.css - هدية رقمية لشروكتي (النسخة النهائية) */
+/* يشمل المراحل 1-9: التنسيقات الأساسية، النوافذ، النيون، الجوال، زر الإيقاف */
+/* ============================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ===== شاشة البداية (القطة وكلمة السر) ===== */
+.start-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+}
+
+.cat-wrapper {
+    max-width: 280px;
+    margin: 0 auto 20px auto;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+    background: white;
+    padding: 10px;
+}
+
+#cat-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.password-box {
+    background: #ffe4e9;
+    padding: 25px 20px;
+    border-radius: 40px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    width: 100%;
+}
+
+.password-box h2 {
+    color: #c44569;
+    margin-bottom: 15px;
+}
+
+#password-input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 2px solid #ffb7c5;
+    border-radius: 50px;
+    font-size: 1rem;
+    text-align: center;
+    background: white;
+    outline: none;
+    transition: 0.2s;
+}
+
+#password-input:focus {
+    border-color: #c44569;
+}
+
+#password-submit {
+    background: #c44569;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#password-submit:hover {
+    background: #a13252;
+    transform: scale(1.02);
+}
+
+.error-msg {
+    color: #d32f2f;
+    margin-top: 12px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* ===== الشاشة الرئيسية (Three.js) ===== */
+#main-content {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0a0a2a;
+}
+
+#three-container {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ===== نافذة السؤال الجانبية (أسفل اليسار) ===== */
+.question-popup {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: auto;
+    max-width: 280px;
+    background: none;
+    backdrop-filter: none;
+    z-index: 2000;
+}
+
+.question-box {
+    background: rgba(255, 240, 245, 0.95);
+    border-radius: 30px;
+    padding: 20px 18px;
+    text-align: center;
+    width: 100%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    border: 2px solid #ffb7c5;
+    animation: fadeInUp 0.4s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.question-box h3 {
+    color: #c44569;
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    font-family: cursive;
+}
+
+.question-box p {
+    color: #6b2e3b;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    background: none;
+    padding: 0;
+}
+
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: relative;
+    min-height: 60px;
+}
+
+.answer-btn {
+    padding: 8px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: bold;
+}
+
+.yes-btn {
+    background: #c44569;
+    color: white;
+    box-shadow: 0 5px 0 #8e2a4b;
+}
+
+.yes-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #8e2a4b;
+}
+
+.no-btn {
+    background: #b0a0b0;
+    color: white;
+    box-shadow: 0 5px 0 #6e5a6e;
+    position: relative;
+    transition: all 0.1s ease;
+}
+
+.no-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #6e5a6e;
+}
+
+.question-message {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: #c44569;
+    font-weight: bold;
+}
+
+/* ===== نافذة القصة (تصميم نيون مضيء) ===== */
+.story-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    backdrop-filter: blur(5px);
+}
+
+.story-box {
+    background: #0a0a2a;
+    border-radius: 40px;
+    padding: 35px 25px;
+    width: 90%;
+    max-width: 550px;
+    max-height: 85vh;
+    overflow-y: auto;
+    text-align: center;
+    box-shadow: 0 0 30px #ff44aa, 0 0 10px #ff88cc;
+    border: 2px solid #ff66cc;
+    position: relative;
+    animation: fadeInUp 0.5s ease;
+}
+
+.close-story {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    background: #ff44aa;
+    color: white;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 0 8px #ff88cc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-story:hover {
+    background: #ff66cc;
+    transform: scale(1.05);
+}
+
+.story-box h3 {
+    color: #ff88ff;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    font-family: cursive;
+    text-shadow: 0 0 8px #ff44aa;
+    letter-spacing: 2px;
+}
+
+.story-text {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #ffffff;
+    background: rgba(0,0,0,0.5);
+    text-align: right;
+    margin: 20px 0;
+    padding: 15px;
+    border-radius: 25px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+    text-shadow: 0 0 5px #ff44aa;
+    border: 1px solid #ff88cc;
+}
+
+.story-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.4rem;
+    background-color: #ff88ff;
+    margin-right: 5px;
+    animation: blink 0.8s infinite;
+    vertical-align: middle;
+    box-shadow: 0 0 5px #ff44aa;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* ===== زر إيقاف الموسيقى ===== */
+.stop-music-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 20px;
+    background: #c44569;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    z-index: 2000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+    font-family: cursive;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(5px);
+    background: rgba(196, 69, 105, 0.9);
+}
+
+.stop-music-btn:hover {
+    background: #a13252;
+    transform: scale(1.05);
+}
+
+/* ===== الرسالة العائمة ===== */
+#floating-message {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #ff80ab;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-family: cursive;
+    font-weight: bold;
+    z-index: 1000;
+    font-size: 1rem;
+    box-shadow: 0 0 15px #ff4081;
+    border: 1px solid white;
+    display: none;
+    white-space: nowrap;
+}
+
+/* ===== تحسينات للجوال (الشاشات الصغيرة) ===== */
+@media (max-width: 768px) {
+    .question-popup {
+        bottom: 15px;
+        left: 15px;
+        max-width: 220px;
+    }
+    .question-box {
+        padding: 12px 12px;
+    }
+    .question-box h3 {
+        font-size: 1rem;
+    }
+    .question-box p {
+        font-size: 0.85rem;
+        margin-bottom: 10px;
+    }
+    .answer-btn {
+        padding: 5px 12px;
+        font-size: 0.8rem;
+    }
+    .buttons-container {
+        gap: 8px;
+        min-height: 50px;
+    }
+    .story-box {
+        width: 95%;
+        padding: 20px 15px;
+    }
+    .story-text {
+        font-size: 0.95rem;
+        padding: 10px;
+    }
+    .story-box h3 {
+        font-size: 1.4rem;
+    }
+    .stop-music-btn {
+        bottom: 15px;
+        right: 15px;
+        padding: 8px 15px;
+        font-size: 0.8rem;
+    }
+    .cat-wrapper {
+        max-width: 220px;
+    }
+    .password-box {
+        padding: 20px 15px;
+    }
+    #password-input {
+        width: 95%;
+        padding: 10px;
+    }
+    #floating-message {
+        font-size: 0.8rem;
+        padding: 8px 16px;
+        bottom: 70px;
+        white-space: normal;
+        text-align: center;
+        width: 80%;
+    }
+}
+
+/* ===== تحسينات إضافية للشاشات الصغيرة جداً ===== */
+@media (max-width: 480px) {
+    .question-popup {
+        max-width: 180px;
+        bottom: 10px;
+        left: 10px;
+    }
+    .question-box {
+        padding: 8px 8px;
+    }
+    .question-box h3 {
+        font-size: 0.85rem;
+    }
+    .question-box p {
+        font-size: 0.75rem;
+    }
+    .answer-btn {
+        padding: 4px 8px;
+        font-size: 0.7rem;
+    }
+    .stop-music-btn {
+        bottom: 10px;
+        right: 10px;
+        padding: 6px 12px;
+        font-size: 0.7rem;
+    }
+}

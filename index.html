@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>هدية لشروكتي</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Import map for Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- شاشة البداية (صورة القطة + كلمة السر) -->
+    <div id="start-screen" class="start-screen">
+        <div class="cat-wrapper">
+            <img id="cat-image" src="images/samam.jpg" alt="قطة سعيدة">
+        </div>
+        <div id="password-box" class="password-box">
+            <h2>🔐 أدخل كلمة السر</h2>
+            <input type="text" id="password-input" placeholder="كلمة السر">
+            <button id="password-submit">دخول</button>
+            <p id="password-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- الشاشة الرئيسية (بعد كلمة السر) – تحتوي على حاوية Three.js -->
+    <div id="main-content" style="display: none;">
+        <div id="three-container"></div>
+    </div>
+
+    <!-- نافذة السؤال الجانبية (تظهر بعد المشهد) -->
+    <div id="question-popup" class="question-popup" style="display: none;">
+        <div class="question-box">
+            <h3>💖 سؤال لشروكتي 💖</h3>
+            <p>هل تحبين هذه الهدية الرقمية؟</p>
+            <div class="buttons-container">
+                <button id="yes-btn" class="answer-btn yes-btn">نعم 💕</button>
+                <button id="no-btn" class="answer-btn no-btn">لا 😢</button>
+            </div>
+            <div id="question-message" class="question-message"></div>
+        </div>
+    </div>
+
+    <!-- نافذة القصة بتصميم نيون وتأثير الآلة الكاتبة -->
+    <div id="story-popup" class="story-popup" style="display: none;">
+        <div class="story-box">
+            <button id="close-story" class="close-story">✖</button>
+            <h3>📖 رسالة إلى شروكتي 📖</h3>
+            <div id="story-text" class="story-text"></div>
+            <div class="story-cursor">|</div>
+        </div>
+    </div>
+
+    <!-- زر إيقاف الموسيقى (المرحلة 9) -->
+    <button id="stop-music-btn" class="stop-music-btn" style="display: none;">🔇 إيقاف الموسيقى</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
